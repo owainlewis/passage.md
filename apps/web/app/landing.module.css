@@ -9,10 +9,10 @@
  */
 
 .landing {
-  --l-width: 1040px;
+  --l-width: 1000px;
   --l-gutter: 24px;
-  --l-section: 128px;
-  --l-band: 96px;
+  --l-section: 96px;
+  --l-band: 72px;
   --l-shadow: 0 1px 2px rgba(31, 30, 27, 0.05), 0 24px 64px -16px rgba(31, 30, 27, 0.18);
   --l-row-shadow: rgba(0, 0, 0, 0.04);
 }
@@ -105,7 +105,7 @@
 /* ------------------------------------------------------------------- hero */
 
 .hero {
-  padding: 36px var(--l-gutter) 0;
+  padding: clamp(40px, 4vw, 56px) var(--l-gutter) 0;
   text-align: center;
 }
 
@@ -127,7 +127,7 @@
 
 .heroSub {
   max-width: 28em;
-  margin: 14px auto 0;
+  margin: 16px auto 0;
   color: var(--p-muted);
   font-size: 19px;
   line-height: 1.55;
@@ -145,13 +145,13 @@
   justify-content: center;
   align-items: center;
   gap: 16px;
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 /* Reserve the line so the page does not shift when the session resolves. */
 .heroNote {
   min-height: 20px;
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   color: var(--p-faint);
   font-size: 14px;
   line-height: 20px;
@@ -161,16 +161,16 @@
 
 .stage {
   position: relative;
-  width: min(100% - 2 * var(--l-gutter), 1000px);
-  margin: 36px auto 0;
+  width: min(100% - 2 * var(--l-gutter), var(--l-width));
+  margin: 48px auto 0;
 }
 
 .stage::before {
   content: "";
   position: absolute;
   bottom: 100%;
-  right: 4%;
-  width: 124px;
+  right: 5%;
+  width: 116px;
   aspect-ratio: 200 / 118;
   background: url("/morning-pages.svg") center / contain no-repeat;
 }
@@ -409,7 +409,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px 40px;
-  margin: 64px auto 0;
+  margin: 48px auto 0;
   padding: 0 var(--l-gutter);
   list-style: none;
 }
@@ -711,8 +711,8 @@
 @media (max-width: 720px) {
   .landing {
     --l-gutter: 16px;
-    --l-section: 80px;
-    --l-band: 64px;
+    --l-section: 64px;
+    --l-band: 48px;
   }
 
   .nav {
@@ -741,7 +741,7 @@
   }
 
   .hero {
-    padding-top: 24px;
+    padding-top: 32px;
   }
 
   .heroSub {
@@ -750,12 +750,12 @@
   }
 
   .stage {
-    margin-top: 60px;
+    margin-top: 64px;
   }
 
   .stage::before {
-    width: 88px;
-    right: 8px;
+    width: 84px;
+    right: 16px;
   }
 
   .windowBar {
@@ -785,7 +785,14 @@
   }
 
   .shortcuts {
+    margin-top: 36px;
     gap: 16px 24px;
+  }
+
+  .shortcuts li {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
   }
 
   /* Small enough that the agent command's longest line fits a phone. */
@@ -803,7 +810,6 @@
 
   .heroActions {
     gap: 8px;
-    margin-top: 24px;
   }
 
   /* Five icons and a word count do not fit a small phone; the writer drops

@@ -1,27 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 118">
   <title>Capybara writing in a notebook</title>
-  <g stroke="#48372e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="wash" cx=".42" cy=".28" r=".76">
+      <stop stop-color="#f7e7c9"/>
+      <stop offset=".58" stop-color="#e4be94"/>
+      <stop offset="1" stop-color="#c69872"/>
+    </radialGradient>
+    <filter id="grain" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".24" numOctaves="3" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="2.3" xChannelSelector="R" yChannelSelector="G" result="sketch"/>
+      <feComposite in="paper" in2="sketch" operator="in" result="pigment"/>
+      <feBlend in="pigment" in2="sketch" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#grain)" stroke="#705240" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
     <!-- Rounded back and folded hind leg -->
-    <path fill="#b98459" d="M88 71Q107 47 144 51C181 54 201 92 177 108Q161 115 85 106Z"/>
-    <path fill="#986847" d="M143 105c-3-12 13-24 24-16m-20 17q-23-2-17 5l22 1q13 0 16-9"/>
-    <path fill="none" stroke="#83583d" stroke-width="2" d="M145 64l4 4m1-6 5 5m16 8 3 5"/>
+    <path fill="url(#wash)" stroke-dasharray="79 8 35 4 145" d="M88 71Q107 47 144 51C181 54 201 92 177 108Q161 115 85 106Z"/>
+    <path fill="#c49b77" d="M143 105c-3-12 13-24 24-16m-20 17q-23-2-17 5l22 1q13 0 16-9"/>
+    <path fill="none" stroke="#83583d" stroke-width="1.3" d="M145 64l4 4m1-6 5 5m16 8 3 5"/>
     <!-- Long, blunt muzzle and small rounded ears -->
-    <path fill="#886042" d="M69 32Q58 13 68 11q9-1 10 15"/>
-    <path fill="#ca9568" d="M112 96C95 100 59 95 44 82Q32 73 40 55L54 33Q61 21 81 22l-3-6 12 5Q113 22 121 53l8 29"/>
-    <path fill="#b67b50" d="M97 34C92 14 119 9 110 32l-5 6"/>
+    <path fill="#ba916c" d="M69 32Q58 13 68 11q9-1 10 15"/>
+    <path fill="url(#wash)" stroke-dasharray="81 5 36 8 49 3 95" d="M112 96C95 100 59 95 44 82Q32 73 40 55L54 33Q61 21 81 22l-3-6 12 5Q113 22 121 53l8 29"/>
+    <path fill="#d3a582" d="M97 34C92 14 119 9 110 32l-5 6"/>
     <path fill="none" d="M102 30q-1-6 4-6"/>
-    <path fill="#8e6144" stroke="none" d="M53 43Q73 49 67 66L57 88Q29 79 41 56Z"/>
+    <path fill="#b88e70" stroke="none" d="M53 43Q73 49 67 66L57 88Q29 79 41 56Z"/>
     <path fill="#47352a" d="M42 52q-9 0-7 8 5 5 11-4Z"/>
-    <path fill="none" d="M39 71q8 6 15 2m18-25q5 6 12 2"/>
-    <path fill="none" stroke="#9d6646" stroke-width="2" d="M94 52l-2 4m7-2-2 4m12-10 3 4"/>
+    <path fill="none" stroke="#503c2f" stroke-width="2.6" d="M39 71q8 6 15 2m18-25q5 6 12 2"/>
+    <path fill="none" stroke="#9d6646" stroke-width="1.3" d="M94 52l-2 4m7-2-2 4m12-10 3 4"/>
     <path fill="none" stroke-width="1.6" d="M52 61h1m3 5h1m-10 0h1"/>
+    <path fill="#cb7e65" opacity=".24" stroke="none" d="M77 60q2-6 11-5 8 2 3 7t-14-2"/>
     <!-- Pencil, notebook and forepaws -->
-    <path fill="#456d5e" d="M6 109l38-12 77 4 6 11-73 4Z"/>
+    <path fill="#83a397" d="M6 109l38-12 77 4 6 11-73 4Z"/>
     <path fill="#fff5db" d="M8 106q18-17 48-5 27-13 64-2l5 9q-35-6-71 5-19-9-46-7Z"/>
-    <path fill="none" stroke-width="2" d="M56 101l-2 12m13-10 9-2m7-1h5"/>
+    <path fill="none" stroke-width="1.3" d="M56 101l-2 12m13-10 9-2m7-1h5"/>
     <path fill="#e4ad57" d="M15 68l6-4 23 32-3 5Z"/>
     <path fill="#f4d9a9" d="M41 101l6 2-3-7Z"/>
-    <path fill="#976445" d="M69 89q-14 1-23-6-13-8-17 4 1 9 14 11l12 1m68-12q-8 4-22 3-9 1-8 10 4 5 26 3l12-6"/>
-    <path fill="none" stroke-width="2" d="M37 85l-5 6m10-3-5 7m66 2-2 5m9-4-1 5"/>
+    <path fill="#c69771" d="M69 89q-14 1-23-6-13-8-17 4 1 9 14 11l12 1m68-12q-8 4-22 3-9 1-8 10 4 5 26 3l12-6"/>
+    <path fill="none" stroke-width="1.3" d="M37 85l-5 6m10-3-5 7m66 2-2 5m9-4-1 5"/>
   </g>
 </svg>
