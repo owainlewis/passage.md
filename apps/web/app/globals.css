@@ -116,7 +116,17 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
+  white-space: nowrap;
   user-select: none;
+}
+
+.brand::before {
+  content: "";
+  flex: none;
+  width: 26px;
+  height: 26px;
+  background: url("/icon.svg") center / contain no-repeat;
 }
 
 .brandName {

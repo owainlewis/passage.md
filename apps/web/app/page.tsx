@@ -36,9 +36,9 @@ const shortcuts = [
 const sample = {
   title: "Morning pages",
   opening:
-    "The best writing tool is the one you forget is there. No sidebar asking where this belongs, no toolbar asking how it should look. Just the next sentence.",
-  heading: "Three things for today",
-  items: ["Finish the draft before lunch", "Cut the second section in half", "Send it, even if it is not perfect"]
+    "At six the bakery lights came on. I opened the window to the smell of warm bread and the first bus changing gears.",
+  heading: "Notes for the next draft",
+  items: ["Check the first bus time", "Find the interview with the baker", "End with the walk home"]
 };
 
 // Counted the way the writer counts a document.
@@ -124,7 +124,7 @@ function LandingContent() {
           {isPro
             ? <Link className={`${paper.barLink} ${styles.navLink}`} href="/account">Account</Link>
             : <a className={`${paper.barLink} ${styles.navLink}`} href="#pricing">Go Pro</a>}
-          {showSignIn && <Link className={`${paper.barLink} ${styles.navLink}`} href="/login">Sign in</Link>}
+          {showSignIn && <Link className={paper.barLink} href="/login">Sign in</Link>}
           <button
             type="button"
             className={styles.iconButton}
@@ -138,7 +138,7 @@ function LandingContent() {
             <span className={styles.themeIcon} data-icon="moon"><MoonIcon /></span>
             <span className={styles.themeIcon} data-icon="sun"><SunIcon /></span>
           </button>
-          <Link className={styles.navCta} href={primaryHref}>
+          <Link className={styles.navCta} data-secondary={showSignIn || undefined} href={primaryHref}>
             {primaryLabel}
           </Link>
         </nav>
@@ -146,16 +146,16 @@ function LandingContent() {
 
       <main>
         <section className={styles.hero}>
-          <h1 className={styles.heroTitle}>A quiet place to write.</h1>
+          <h1 className={styles.heroTitle}>A quiet place to <em>write.</em></h1>
           <p className={styles.heroSub}>
-            Passage is a Markdown editor with nothing in the way. Open it, write, and find anything again with search.
+            Write Markdown in your browser. With Passage Pro, Claude and Cursor can work on the same draft you see.
           </p>
           <div className={styles.heroActions}>
             <Link className={paper.primaryButton} href={primaryHref}>
               {primaryLabel}
             </Link>
             {!isPro && (
-              <a className={paper.secondaryButton} href="#pricing">
+              <a className={styles.textLink} href="#pricing">
                 See pricing
               </a>
             )}
@@ -196,7 +196,7 @@ function LandingContent() {
               Connect an agent
             </Link>
           </div>
-          <pre className={styles.terminal}>
+          <pre className={styles.terminal} tabIndex={0} aria-label="Claude Code setup command" role="region">
             <code>
               <span className={styles.prompt}>$</span> {claudeCodeCommandLines()}
             </code>

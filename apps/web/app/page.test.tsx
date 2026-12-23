@@ -227,7 +227,7 @@ describe("Landing", () => {
     render(<Landing />);
 
     expect(screen.getByRole("heading", { name: "A quiet place to write." })).toBeInTheDocument();
-    expect(screen.getByText(/a Markdown editor with nothing in the way/)).toBeInTheDocument();
+    expect(screen.getByText(/Write Markdown in your browser/)).toBeInTheDocument();
     for (const agentsLink of screen.getAllByRole("link", { name: "Agents" })) {
       expect(agentsLink).toHaveAttribute("href", "/agents");
     }
@@ -2543,6 +2543,19 @@ describe("Writer", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Document actions" })).toBeEnabled());
   });
 
+  it("opens actions from either end and returns focus on Escape", async () => {
+    stubSignedInFetch([{ id: "doc-1", publicId: "one", body: "# Plain" }]);
+    await renderWrite();
+    const trigger = screen.getByRole("button", { name: "Document actions" });
+    fireEvent.keyDown(trigger, { key: "ArrowUp" });
+    const last = await screen.findByRole("menuitem", { name: "Delete" });
+    expect(last).toHaveFocus();
+    fireEvent.keyDown(last, { key: "Escape" });
+    expect(trigger).toHaveFocus();
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    expect(screen.getByRole("menuitemcheckbox", { name: /Focus/ })).toHaveFocus();
+  });
+
   it("shows the Markdown source with the keyboard and goes back", async () => {
     stubSignedInFetch([{ id: "doc-1", publicId: "one", body: "# Plain\n\n- one\n- two\n" }]);
     await renderWrite();
@@ -2550,6 +2563,7 @@ describe("Writer", () => {
 
     fireEvent.keyDown(window, { key: "/", ctrlKey: true });
     expect(screen.getByRole("textbox", { name: "Markdown editor" })).toHaveValue("# Plain\n\n- one\n- two\n");
+    expect(screen.getByRole("textbox", { name: "Markdown editor" })).toHaveFocus();
     expect(screen.getByRole("button", { name: "Markdown" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Markdown" }));

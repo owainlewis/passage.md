@@ -237,6 +237,10 @@ html[data-theme="dark"] .wThemeIcon[data-icon="sun"] {
   color: var(--w-danger);
 }
 
+.wModeShort {
+  display: none;
+}
+
 .wModePill {
   height: 28px;
   margin-left: var(--w-1);
@@ -267,6 +271,9 @@ html[data-theme="dark"] .wThemeIcon[data-icon="sun"] {
   right: 0;
   z-index: 40;
   min-width: 224px;
+  max-height: calc(100dvh - var(--w-bar) - var(--w-2));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   max-width: calc(100vw - var(--w-5));
   padding: var(--w-1);
   border: 1px solid var(--w-rule);
@@ -302,7 +309,7 @@ html[data-theme="dark"] .wThemeIcon[data-icon="sun"] {
 
 .wMenuItem:hover,
 .wMenuItem:focus-visible {
-  background: var(--w-hover);
+  background: var(--w-press);
   outline: none;
 }
 
@@ -1218,6 +1225,7 @@ html[data-theme="dark"] .wThemeIcon[data-icon="sun"] {
 
 @media (max-width: 720px) {
   .wBar {
+    gap: var(--w-1);
     padding: 0 var(--w-2);
   }
 
@@ -1856,5 +1864,66 @@ html[data-theme="dark"] .wThemeIcon[data-icon="sun"] {
     width: max-content;
     max-width: calc(100% - 2 * var(--w-3));
     border-radius: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wStats {
+    position: fixed;
+    top: var(--w-bar);
+    left: var(--w-2);
+  }
+
+  .wSource {
+    font-size: 16px;
+  }
+
+  .wModeName {
+    display: none;
+  }
+
+  .wModeShort {
+    display: inline;
+  }
+
+  .wModePill {
+    padding: 0 var(--w-2);
+    margin-left: 0;
+  }
+
+  .wStatus:not(:empty) {
+    position: absolute;
+    top: var(--w-bar);
+    right: var(--w-3);
+    z-index: 1;
+    background: var(--w-paper);
+    border-radius: var(--w-radius);
+    line-height: 24px;
+  }
+}
+
+.wStatsIcon {
+  display: none;
+}
+
+/* Keep details usable when the mode switch leaves no room for a count. */
+@media (max-width: 380px) {
+  .wModePill + .wStatsWrap .wDetails {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    width: var(--w-control);
+  }
+
+  .wModePill + .wStatsWrap .wDetails span {
+    display: none;
+  }
+
+  .wModePill + .wStatsWrap .wStatsIcon {
+    display: block;
+  }
+
+  .wBarGroup {
+    gap: 2px;
   }
 }
