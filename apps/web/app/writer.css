@@ -397,11 +397,6 @@ html[data-theme="dark"] .wThemeIcon[data-icon="sun"] {
   transition: transform 260ms var(--w-ease), visibility 0s;
 }
 
-.wDrawerHead > svg {
-  color: var(--w-accent);
-  margin-right: var(--w-1);
-}
-
 .wDrawerHead {
   display: flex;
   align-items: center;

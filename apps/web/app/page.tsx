@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { AuthBoundary, useAuth } from "./auth";
-import { PassageMark } from "./passage-mark";
 import { Brand } from "./brand";
 import { PLAN_FEATURES } from "./features";
 import { MoonIcon, MoreIcon, PanelIcon, PlusIcon, SearchIcon, SunIcon, UserIcon } from "./icons";
@@ -37,9 +36,9 @@ const shortcuts = [
 const sample = {
   title: "Morning pages",
   opening:
-    "By six the fog had lifted. Across the sound, the lighthouse was still blinking into a perfectly clear morning.",
+    "At six the bakery lights came on. I opened the window to the smell of warm bread and the first bus changing gears.",
   heading: "Notes for the next draft",
-  items: ["Check the tide tables for June", "Ask Claude to find the keeper’s log in my notes", "End with the crossing"]
+  items: ["Check the first bus time", "Find the interview with the baker", "End with the walk home"]
 };
 
 // Counted the way the writer counts a document.
@@ -147,26 +146,23 @@ function LandingContent() {
 
       <main>
         <section className={styles.hero}>
-          <div>
-            <h1 className={styles.heroTitle}>A quiet place to <em>write.</em></h1>
-            <p className={styles.heroSub}>
-              Write Markdown in your browser. With Passage Pro, Claude and Cursor can work on the same draft you see.
-            </p>
-            <div className={styles.heroActions}>
-              <Link className={paper.primaryButton} href={primaryHref}>
-                {primaryLabel}
-              </Link>
-              {!isPro && (
-                <a className={paper.secondaryButton} href="#pricing">
-                  See pricing
-                </a>
-              )}
-            </div>
-            <p className={styles.heroNote} aria-live="polite">
-              {statusMessage}
-            </p>
+          <h1 className={styles.heroTitle}>A quiet place to <em>write.</em></h1>
+          <p className={styles.heroSub}>
+            Write Markdown in your browser. With Passage Pro, Claude and Cursor can work on the same draft you see.
+          </p>
+          <div className={styles.heroActions}>
+            <Link className={paper.primaryButton} href={primaryHref}>
+              {primaryLabel}
+            </Link>
+            {!isPro && (
+              <a className={styles.textLink} href="#pricing">
+                See pricing
+              </a>
+            )}
           </div>
-          <div className={styles.companion} aria-hidden="true" />
+          <p className={styles.heroNote} aria-live="polite">
+            {statusMessage}
+          </p>
         </section>
 
         <WriterPicture />
@@ -291,7 +287,6 @@ function WriterPicture() {
       <div className={styles.window}>
         <div className={styles.drawer}>
           <div className={styles.drawerHead}>
-            <PassageMark size={23} />
             <span className={styles.search}>
               <SearchIcon />
               <span>Search</span>

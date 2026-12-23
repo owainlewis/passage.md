@@ -1,66 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310">
-  <title>Otter writing morning pages</title>
-  <defs>
-    <filter id="paper" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" result="grain"/>
-      <feComposite in="grain" in2="SourceGraphic" operator="in" result="texture"/>
-      <feBlend in="texture" in2="SourceGraphic" mode="soft-light"/>
-    </filter>
-    <linearGradient id="fur" x2=".3" y2="1">
-      <stop stop-color="#ba8052"/><stop offset="1" stop-color="#895133"/>
-    </linearGradient>
-    <linearGradient id="leaf">
-      <stop stop-color="#fff9e7"/><stop offset=".48" stop-color="#f9efd6"/>
-      <stop offset=".51" stop-color="#e0cba9"/><stop offset=".59" stop-color="#fff7de"/>
-    </linearGradient>
-  </defs>
-  <g stroke="#482f25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#paper)">
-    <path fill="#ab8766" opacity=".22" stroke="none" d="M11 249Q30 231 188 230L398 246Q521 259 410 269L283 291Q219 292 136 268Q22 267 11 249"/>
-    <!-- Tail curled alongside the notebook -->
-    <path fill="url(#fur)" d="M171 212C114 259 32 191 16 220C7 242 90 268 168 250L213 236Z"/>
-    <path fill="url(#fur)" d="M239 112C160 104 91 159 86 218Q83 251 144 251L289 243Q341 152 239 112Z"/>
-    <path fill="#e9c49b" stroke="none" d="M181 241Q188 177 250 144L288 153 286 231Z"/>
-    <path fill="#805034" d="M129 224C148 201 175 220 161 241Q153 257 122 249M149 245l6-8m-18 9 6-10"/>
-    <path fill="none" stroke="#663e2c" stroke-width="2" d="M42 228l15 5m-1-7 12 4m37-27 7-13m0 8 6-11m14-23 10-8m-5 14 10-9m-29 54 4-8m29-16 7-6m-1 11 9-8"/>
-    <!-- Knitted scarf -->
-    <path fill="#477766" d="M211 133C168 132 173 176 138 167Q149 194 171 188Q190 182 212 152Z"/>
-    <path fill="#578675" d="M191 116Q180 130 195 149Q224 188 298 178Q319 175 316 149Z"/>
-    <path fill="none" stroke="#cbd3ab" stroke-width="2" d="M197 136Q231 178 307 166M155 170l7 15m3-18 6 16"/>
-    <!-- Head -->
-    <g transform="rotate(9 271 106)">
-      <path fill="url(#fur)" d="M192 94C162 81 185 46 208 62Q229 34 267 32l-6-8q14 1 22 10l-1-8 13 9Q326 40 344 65C371 52 381 90 356 98C365 146 322 163 275 163Q182 158 192 94Z"/>
-      <path fill="none" stroke="#6f422f" stroke-width="5" d="M194 81q-8-8 3-10m153 5q10-4 7 7"/>
-      <path fill="#f3d4ab" stroke="none" d="M204 119Q208 98 238 110Q255 117 266 103Q284 84 303 106Q312 117 331 106Q353 100 352 119Q345 155 284 161Q212 159 204 119"/>
-      <g fill="#32231f" stroke="none">
-        <ellipse cx="249" cy="97" rx="6" ry="7.4"/><ellipse cx="322" cy="96" rx="6" ry="7.4"/>
-        <path d="M274 109Q273 101 286 102Q301 101 299 109Q287 124 274 109"/>
-        <g fill="#fff5db"><circle cx="247" cy="94" r="2"/><circle cx="320" cy="93" r="2"/></g>
-        <g fill="#d88466" opacity=".62"><ellipse cx="235" cy="116" rx="11" ry="5"/><ellipse cx="336" cy="113" rx="9" ry="5"/></g>
-      </g>
-      <path fill="none" stroke-width="2.6" d="M286 114v8q-6 9-15 2m15-2q7 9 15 0m-60-42 7-3m68 1 7 2"/>
-      <path fill="none" stroke-width="1.8" d="M254 125q-22-4-48 2m48 3-39 10m99-17q29-7 53-3m-52 8 43 7m-99-10h.5m7-5h.5m39 0h.5m4 5h.5"/>
-      <path fill="none" stroke="#804a30" stroke-width="2" d="M221 76l6-6m-4 12 5-5m45-25 4-5m-1 12 6-6m49 14 4 5"/>
-    </g>
-    <!-- Notebook, stitched spine, bookmark -->
-    <path fill="#456b5b" d="M125 251l47-42 171 7 39 51-119 23-139-31Z"/>
-    <path fill="url(#leaf)" d="M131 248l45-43q55-2 85 17 29-21 81-11l34 49-112 24-133-30Z"/>
-    <path fill="none" stroke-width="2" d="M132 248q66 1 131 30 40-21 113-18m-115-38 2 56"/>
-    <path fill="#c06446" d="M304 266l18 25 2-9 12 3-20-22Z"/>
-    <path fill="none" stroke="#9b8063" stroke-width="1.8" d="M183 228l14 1 7-1 22 5m-50 2 16 2 4-1 13 4 8 1m-52 1 21 2 10 3m82-11 20-6 7 1 12-2m-38 15 12-3 6 1 14-4 20-1m-51 16 14-4 9 1"/>
-    <!-- Far paw and pencil -->
-    <path fill="#955d3c" d="M287 185q16 5 24 22c20-1 33 22 12 22q-29 6-48-18m39 18q3-7-3-11m13 10-3-9"/>
-    <path fill="#e6ac50" d="M175 164l10-7 54 76-11 7Z"/>
-    <path fill="#efd5a8" d="M228 240l15 10-4-17Z"/>
-    <path fill="#482f25" d="M238 247l5 3-2-6Z"/>
-    <path fill="#ce7860" d="M175 164l-5-7q-3-7 10-8l5 8Z"/>
-    <path fill="#ac7046" d="M159 202Q153 230 192 226Q223 227 224 210q0-12-15-16-7-3-16 5l-14-2"/>
-    <path fill="none" stroke-width="2.5" d="M209 201q11 4 12 12m-17-5q8 3 10 12"/>
-    <!-- Coffee -->
-    <path d="M430 215q35-10 22 16-6 10-23 9" fill="none" stroke-width="9"/>
-    <path d="M430 215q35-10 22 16-6 10-23 9" fill="none" stroke="#ebcda4" stroke-width="4"/>
-    <path fill="#638a78" d="M378 207q1 49 23 48 35 5 34-48Z"/>
-    <ellipse fill="#653b27" stroke="#f0dec1" stroke-width="4" cx="406" cy="206" rx="28" ry="7"/>
-    <path fill="#faf1d6" stroke="none" d="M406 218l-10 15 10-2zm3 3v10l7 2zm-16 14h25l-5 4h-15Z"/>
-    <path fill="none" stroke="#ae9074" stroke-width="2.5" d="M401 191c7-11-19-14-4-32m17 29c10-8-9-12 0-21"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 118">
+  <title>Capybara writing in a notebook</title>
+  <g stroke="#48372e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Rounded back and folded hind leg -->
+    <path fill="#b98459" d="M88 71Q107 47 144 51C181 54 201 92 177 108Q161 115 85 106Z"/>
+    <path fill="#986847" d="M143 105c-3-12 13-24 24-16m-20 17q-23-2-17 5l22 1q13 0 16-9"/>
+    <path fill="none" stroke="#83583d" stroke-width="2" d="M145 64l4 4m1-6 5 5m16 8 3 5"/>
+    <!-- Long, blunt muzzle and small rounded ears -->
+    <path fill="#886042" d="M69 32Q58 13 68 11q9-1 10 15"/>
+    <path fill="#ca9568" d="M112 96C95 100 59 95 44 82Q32 73 40 55L54 33Q61 21 81 22l-3-6 12 5Q113 22 121 53l8 29"/>
+    <path fill="#b67b50" d="M97 34C92 14 119 9 110 32l-5 6"/>
+    <path fill="none" d="M102 30q-1-6 4-6"/>
+    <path fill="#8e6144" stroke="none" d="M53 43Q73 49 67 66L57 88Q29 79 41 56Z"/>
+    <path fill="#47352a" d="M42 52q-9 0-7 8 5 5 11-4Z"/>
+    <path fill="none" d="M39 71q8 6 15 2m18-25q5 6 12 2"/>
+    <path fill="none" stroke="#9d6646" stroke-width="2" d="M94 52l-2 4m7-2-2 4m12-10 3 4"/>
+    <path fill="none" stroke-width="1.6" d="M52 61h1m3 5h1m-10 0h1"/>
+    <!-- Pencil, notebook and forepaws -->
+    <path fill="#456d5e" d="M6 109l38-12 77 4 6 11-73 4Z"/>
+    <path fill="#fff5db" d="M8 106q18-17 48-5 27-13 64-2l5 9q-35-6-71 5-19-9-46-7Z"/>
+    <path fill="none" stroke-width="2" d="M56 101l-2 12m13-10 9-2m7-1h5"/>
+    <path fill="#e4ad57" d="M15 68l6-4 23 32-3 5Z"/>
+    <path fill="#f4d9a9" d="M41 101l6 2-3-7Z"/>
+    <path fill="#976445" d="M69 89q-14 1-23-6-13-8-17 4 1 9 14 11l12 1m68-12q-8 4-22 3-9 1-8 10 4 5 26 3l12-6"/>
+    <path fill="none" stroke-width="2" d="M37 85l-5 6m10-3-5 7m66 2-2 5m9-4-1 5"/>
   </g>
 </svg>
