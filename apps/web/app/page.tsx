@@ -147,37 +147,28 @@ function LandingContent() {
 
       <main>
         <section className={styles.hero}>
-          <h1 className={styles.heroTitle}>A quiet place to <em>write.</em></h1>
-          <p className={styles.heroSub}>
-            Write Markdown in your browser. With Passage Pro, Claude and Cursor can work on the same draft you see.
-          </p>
-          <div className={styles.heroActions}>
-            <Link className={paper.primaryButton} href={primaryHref}>
-              {primaryLabel}
-            </Link>
-            {!isPro && (
-              <a className={paper.secondaryButton} href="#pricing">
-                See pricing
-              </a>
-            )}
+          <div>
+            <h1 className={styles.heroTitle}>A quiet place to <em>write.</em></h1>
+            <p className={styles.heroSub}>
+              Write Markdown in your browser. With Passage Pro, Claude and Cursor can work on the same draft you see.
+            </p>
+            <div className={styles.heroActions}>
+              <Link className={paper.primaryButton} href={primaryHref}>
+                {primaryLabel}
+              </Link>
+              {!isPro && (
+                <a className={paper.secondaryButton} href="#pricing">
+                  See pricing
+                </a>
+              )}
+            </div>
+            <p className={styles.heroNote} aria-live="polite">
+              {statusMessage}
+            </p>
           </div>
-          <p className={styles.heroNote} aria-live="polite">
-            {statusMessage}
-          </p>
+          <div className={styles.companion} aria-hidden="true" />
         </section>
 
-        <div className={styles.crossing} aria-hidden="true">
-          <svg viewBox="0 0 720 94" fill="currentColor">
-            <path opacity=".16" d="M0 69q42-9 65-18t42-4q20 9 40 9t73 13zm467 0q43-5 86-21t77 5l90 16Z" />
-            <path d="M0 70q51-2 95-10l32-10 28 1 19 6 26 2 17 5 51 6Zm476 0 51-6 21-7 22 1 9-5 15-1 41 12 85 6Z" />
-            <path d="M570 55l4-27h8l4 27zm1-29 7-6 7 6zm2 8h10v3h-10Z" />
-            <g fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.6">
-              <path d="M574 27v7m8-7v7M570 34h16M578 20v-5M205 19q9-1 14 6 4-8 13-9m7 17q6-1 10 4 3-6 9-6" />
-              <path opacity=".6" d="M89 76h96m10 0h34m-81 6h58m32-6h64m-49 9h26m12-4h45m-10 8h53m5-7h52m-18-6h43m-4 9h48m-24-9h66m14 0h56m-90 6h47" />
-            </g>
-          </svg>
-          <PassageMark size={58} />
-        </div>
         <WriterPicture />
 
         <section className={styles.principles} aria-label="Why Passage">

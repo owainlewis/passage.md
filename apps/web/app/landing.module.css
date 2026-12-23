@@ -105,8 +105,17 @@
 /* ------------------------------------------------------------------- hero */
 
 .hero {
-  padding: clamp(44px, 5vw, 72px) var(--l-gutter) 0;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 3%;
+  width: min(100% - 2 * var(--l-gutter), var(--l-width));
+  margin: 48px auto;
+}
+
+.companion {
+  aspect-ratio: 480 / 310;
+  background: url("/morning-pages.svg") center / contain no-repeat;
 }
 
 .heroTitle {
@@ -125,29 +134,9 @@
   font-weight: 400;
 }
 
-.crossing {
-  position: relative;
-  width: min(100% - 32px, 720px);
-  margin: 8px auto 0;
-  color: var(--p-accent);
-}
-
-.crossing svg:first-child {
-  display: block;
-  width: 100%;
-}
-
-.crossing svg:last-child {
-  position: absolute;
-  width: 9%;
-  height: auto;
-  bottom: 12%;
-  left: 45.5%;
-}
-
 .heroSub {
   max-width: 27em;
-  margin: 16px auto 0;
+  margin: 16px 0 0;
   color: var(--p-muted);
   font-size: 19px;
   line-height: 1.55;
@@ -157,7 +146,6 @@
 .heroActions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
   margin-top: 32px;
 }
@@ -746,10 +734,23 @@
   }
 
   .hero {
-    padding-top: 36px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 16px;
+    margin: 8px auto 32px;
+    text-align: center;
+  }
+
+  .companion {
+    width: min(65vw, 245px);
+  }
+
+  .heroActions {
+    justify-content: center;
   }
 
   .heroSub {
+    margin-inline: auto;
     font-size: 17px;
   }
 
