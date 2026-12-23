@@ -27,12 +27,14 @@ export function MenuButton({
   const [open, setOpen] = useState(false);
   const id = useId();
   const wrap = useRef<HTMLDivElement>(null);
+  const openAtEnd = useRef(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    menu.current?.querySelector<HTMLElement>("a, button:not(:disabled)")?.focus();
+    const options = menu.current?.querySelectorAll<HTMLElement>("a, button:not(:disabled)");
+    if (options) options[openAtEnd.current ? options.length - 1 : 0]?.focus();
     function dismiss(event: PointerEvent) {
       if (!wrap.current?.contains(event.target as Node)) setOpen(false);
     }
@@ -63,10 +65,14 @@ export function MenuButton({
         aria-expanded={open}
         disabled={disabled}
         aria-controls={open ? id : undefined}
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          openAtEnd.current = false;
+          setOpen(!open);
+        }}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             event.preventDefault();
+            openAtEnd.current = event.key === "ArrowUp";
             setOpen(true);
           }
         }}
@@ -81,6 +87,11 @@ export function MenuButton({
           role="menu"
           aria-label={label}
           onKeyDown={(event) => {
+            if (event.key === "Tab" && event.shiftKey) {
+              event.preventDefault();
+              close();
+              return;
+            }
             if (event.key === "Escape") {
               event.preventDefault();
               event.stopPropagation();
@@ -112,7 +123,7 @@ export function MenuButton({
             }
             if (item.kind === "link") {
               return (
-                <Link key={index} href={item.href} role="menuitem" className="wMenuItem" onClick={() => setOpen(false)}>
+                <Link key={index} href={item.href} tabIndex={-1} role="menuitem" className="wMenuItem" onClick={() => setOpen(false)}>
                   <span>{item.label}</span>
                 </Link>
               );
@@ -121,6 +132,7 @@ export function MenuButton({
               <button
                 key={index}
                 type="button"
+                tabIndex={-1}
                 role={item.checked === undefined ? "menuitem" : "menuitemcheckbox"}
                 aria-checked={item.checked}
                 className="wMenuItem"

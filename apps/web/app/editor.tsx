@@ -98,6 +98,7 @@ export default function Editor() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const visualRef = useRef<VisualEditorRef>(null);
   const focusOnOpen = useRef(false);
+  const previousSource = useRef(source);
   const overlay = useMediaQuery(OVERLAY_QUERY);
   const mod = isMac() ? "⌘" : "Ctrl+";
 
@@ -280,11 +281,13 @@ export default function Editor() {
     if (location.shouldReplace) window.history.replaceState(null, "", location.canonicalPath);
   }, []);
 
-  // A document created from New, or opened from the list or search, should be
+  // A document opened from the list, New, search or a mode switch should be
   // ready to type into. Its body may still be loading, so this runs once the
   // editor has actually mounted, which is why it is an effect.
   useEffect(() => {
-    if (!focusOnOpen.current || activeLoading || !active?.bodyLoaded) return;
+    const modeChanged = previousSource.current !== source;
+    previousSource.current = source;
+    if ((!focusOnOpen.current && !modeChanged) || activeLoading || !active?.bodyLoaded) return;
     const element = source ? textareaRef.current : visualRef.current;
     if (!element) return;
     focusOnOpen.current = false;
@@ -479,7 +482,7 @@ export default function Editor() {
         onSearch={openSearch}
       />
 
-      <div className="wMain">
+      <main className="wMain">
         <header className="wBar">
           <div className="wBarGroup">
             <button
@@ -493,8 +496,9 @@ export default function Editor() {
               <PanelIcon />
             </button>
             {source && (
-              <button type="button" className="wModePill" onClick={() => setSource(false)} title={`Show formatted  ${mod}/`}>
-                Markdown
+              <button type="button" className="wModePill" aria-label="Markdown" onClick={() => setSource(false)} title={`Show formatted  ${mod}/`}>
+                <span className="wModeName">Markdown</span>
+                <span aria-hidden="true" className="wModeShort">MD</span>
               </button>
             )}
             {focusMode && !source && (
@@ -643,7 +647,7 @@ export default function Editor() {
             onReveal={(index) => visualRef.current?.revealHeading(index)}
           />
         )}
-      </div>
+      </main>
 
       {authError && <p className="wToast" role="alert">{authError}</p>}
 

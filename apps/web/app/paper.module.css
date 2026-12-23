@@ -69,7 +69,16 @@
   outline-offset: 2px;
 }
 
+.paper :global(.brand) {
+  gap: 7px;
+  color: var(--p-accent);
+}
+
 .paper :global(.brandName) {
+  padding-top: 5px;
+  font-family: var(--p-prose);
+  font-size: 25px;
+  letter-spacing: -0.04em;
   color: var(--p-ink);
 }
 

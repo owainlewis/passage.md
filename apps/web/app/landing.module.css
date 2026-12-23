@@ -105,14 +105,14 @@
 /* ------------------------------------------------------------------- hero */
 
 .hero {
-  padding: 88px var(--l-gutter) 0;
+  padding: clamp(44px, 5vw, 72px) var(--l-gutter) 0;
   text-align: center;
 }
 
 .heroTitle {
   margin: 0;
   font-family: var(--p-prose);
-  font-size: clamp(42px, 6.4vw, 72px);
+  font-size: clamp(48px, 7.5vw, 92px);
   font-optical-sizing: auto;
   font-weight: 400;
   letter-spacing: -0.025em;
@@ -120,9 +120,34 @@
   text-wrap: balance;
 }
 
+.heroTitle em {
+  color: var(--p-accent);
+  font-weight: 400;
+}
+
+.crossing {
+  position: relative;
+  width: min(100% - 32px, 720px);
+  margin: 8px auto 0;
+  color: var(--p-accent);
+}
+
+.crossing svg:first-child {
+  display: block;
+  width: 100%;
+}
+
+.crossing svg:last-child {
+  position: absolute;
+  width: 9%;
+  height: auto;
+  bottom: 12%;
+  left: 45.5%;
+}
+
 .heroSub {
-  max-width: 30em;
-  margin: 24px auto 0;
+  max-width: 27em;
+  margin: 16px auto 0;
   color: var(--p-muted);
   font-size: 19px;
   line-height: 1.55;
@@ -150,7 +175,7 @@
 
 .stage {
   width: min(100% - 2 * var(--l-gutter), 960px);
-  margin: 64px auto 0;
+  margin: 24px auto 0;
 }
 
 .window {
@@ -170,6 +195,8 @@
 }
 
 .drawerHead {
+  color: var(--p-accent);
+  gap: 8px;
   display: flex;
   align-items: center;
   height: var(--p-bar);
@@ -697,12 +724,16 @@
     height: 64px;
   }
 
-  /* The footer carries every link; the nav keeps the theme and one action. */
+  /* Keep sign-in reachable beside the theme switch on small screens. */
   .landing .navLink {
     display: none;
   }
 
   /* The hero carries the same action, so the nav's copy steps back. */
+  .navCta[data-secondary] {
+    display: none;
+  }
+
   .navCta {
     margin-left: 4px;
     box-shadow: inset 0 0 0 1px var(--p-rule);
@@ -715,7 +746,7 @@
   }
 
   .hero {
-    padding-top: 56px;
+    padding-top: 36px;
   }
 
   .heroSub {
@@ -723,7 +754,7 @@
   }
 
   .stage {
-    margin-top: 48px;
+    margin-top: 16px;
   }
 
   .windowBar {
@@ -764,6 +795,16 @@
 }
 
 @media (max-width: 400px) {
+  .heroActions a {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+
+  .heroActions {
+    gap: 8px;
+    margin-top: 24px;
+  }
+
   /* Five icons and a word count do not fit a small phone; the writer drops
      the count there too. */
   .windowDetails {

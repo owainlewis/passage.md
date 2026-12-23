@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { AuthBoundary, useAuth } from "./auth";
+import { PassageMark } from "./passage-mark";
 import { Brand } from "./brand";
 import { PLAN_FEATURES } from "./features";
 import { MoonIcon, MoreIcon, PanelIcon, PlusIcon, SearchIcon, SunIcon, UserIcon } from "./icons";
@@ -36,9 +37,9 @@ const shortcuts = [
 const sample = {
   title: "Morning pages",
   opening:
-    "The best writing tool is the one you forget is there. No sidebar asking where this belongs, no toolbar asking how it should look. Just the next sentence.",
-  heading: "Three things for today",
-  items: ["Finish the draft before lunch", "Cut the second section in half", "Send it, even if it is not perfect"]
+    "By six the fog had lifted. Across the sound, the lighthouse was still blinking into a perfectly clear morning.",
+  heading: "Notes for the next draft",
+  items: ["Check the tide tables for June", "Ask Claude to find the keeper’s log in my notes", "End with the crossing"]
 };
 
 // Counted the way the writer counts a document.
@@ -124,7 +125,7 @@ function LandingContent() {
           {isPro
             ? <Link className={`${paper.barLink} ${styles.navLink}`} href="/account">Account</Link>
             : <a className={`${paper.barLink} ${styles.navLink}`} href="#pricing">Go Pro</a>}
-          {showSignIn && <Link className={`${paper.barLink} ${styles.navLink}`} href="/login">Sign in</Link>}
+          {showSignIn && <Link className={paper.barLink} href="/login">Sign in</Link>}
           <button
             type="button"
             className={styles.iconButton}
@@ -138,7 +139,7 @@ function LandingContent() {
             <span className={styles.themeIcon} data-icon="moon"><MoonIcon /></span>
             <span className={styles.themeIcon} data-icon="sun"><SunIcon /></span>
           </button>
-          <Link className={styles.navCta} href={primaryHref}>
+          <Link className={styles.navCta} data-secondary={showSignIn || undefined} href={primaryHref}>
             {primaryLabel}
           </Link>
         </nav>
@@ -146,9 +147,9 @@ function LandingContent() {
 
       <main>
         <section className={styles.hero}>
-          <h1 className={styles.heroTitle}>A quiet place to write.</h1>
+          <h1 className={styles.heroTitle}>A quiet place to <em>write.</em></h1>
           <p className={styles.heroSub}>
-            Passage is a Markdown editor with nothing in the way. Open it, write, and find anything again with search.
+            Write Markdown in your browser. With Passage Pro, Claude and Cursor can work on the same draft you see.
           </p>
           <div className={styles.heroActions}>
             <Link className={paper.primaryButton} href={primaryHref}>
@@ -165,6 +166,18 @@ function LandingContent() {
           </p>
         </section>
 
+        <div className={styles.crossing} aria-hidden="true">
+          <svg viewBox="0 0 720 94" fill="currentColor">
+            <path opacity=".16" d="M0 69q42-9 65-18t42-4q20 9 40 9t73 13zm467 0q43-5 86-21t77 5l90 16Z" />
+            <path d="M0 70q51-2 95-10l32-10 28 1 19 6 26 2 17 5 51 6Zm476 0 51-6 21-7 22 1 9-5 15-1 41 12 85 6Z" />
+            <path d="M570 55l4-27h8l4 27zm1-29 7-6 7 6zm2 8h10v3h-10Z" />
+            <g fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.6">
+              <path d="M574 27v7m8-7v7M570 34h16M578 20v-5M205 19q9-1 14 6 4-8 13-9m7 17q6-1 10 4 3-6 9-6" />
+              <path opacity=".6" d="M89 76h96m10 0h34m-81 6h58m32-6h64m-49 9h26m12-4h45m-10 8h53m5-7h52m-18-6h43m-4 9h48m-24-9h66m14 0h56m-90 6h47" />
+            </g>
+          </svg>
+          <PassageMark size={58} />
+        </div>
         <WriterPicture />
 
         <section className={styles.principles} aria-label="Why Passage">
@@ -196,7 +209,7 @@ function LandingContent() {
               Connect an agent
             </Link>
           </div>
-          <pre className={styles.terminal}>
+          <pre className={styles.terminal} tabIndex={0} aria-label="Claude Code setup command" role="region">
             <code>
               <span className={styles.prompt}>$</span> {claudeCodeCommandLines()}
             </code>
@@ -287,6 +300,7 @@ function WriterPicture() {
       <div className={styles.window}>
         <div className={styles.drawer}>
           <div className={styles.drawerHead}>
+            <PassageMark size={23} />
             <span className={styles.search}>
               <SearchIcon />
               <span>Search</span>

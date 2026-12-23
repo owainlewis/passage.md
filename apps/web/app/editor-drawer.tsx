@@ -1,5 +1,6 @@
 "use client";
 
+import { PassageMark } from "./passage-mark";
 import { useMemo } from "react";
 import { Doc, isShared } from "./editor-model";
 import { editorDocTitle } from "./editor-list";
@@ -50,6 +51,7 @@ export function DocumentDrawer({
         inert={open ? undefined : true}
       >
         <div className="wDrawerHead">
+          <PassageMark size={23} />
           <button type="button" className="wSearch" aria-label="Search documents" onClick={onSearch}>
             <SearchIcon />
             <span>Search</span>

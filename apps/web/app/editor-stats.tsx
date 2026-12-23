@@ -71,6 +71,9 @@ export function DocumentStats({
         aria-controls={open ? id : undefined}
         onClick={() => setOpen(!open)}
       >
+        <svg className="wStatsIcon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 14V8m5 6V2m5 12V5" stroke="currentColor" strokeWidth="2" />
+        </svg>
         {selectedWords > 0 ? (
           <span>{plural(selectedWords, "word")} selected</span>
         ) : goal ? (
