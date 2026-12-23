@@ -72,8 +72,9 @@
 .paper :global(.brandName) {
   padding-top: 5px;
   font-family: var(--p-prose);
-  font-size: 25px;
-  letter-spacing: -0.04em;
+  font-size: 26px;
+  font-weight: 540;
+  letter-spacing: -0.035em;
   color: var(--p-ink);
 }
 
